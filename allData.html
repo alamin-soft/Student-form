@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Student Data</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Student Registration System</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Register Student</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="allData.html">View all Students</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="text-center">All Registered Students</h1>
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>SL NO</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Roll</th>
+                    <th>Class</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTableBody">
+
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+
+        class Student{
+            constructor(firstName, lastName, roll, studentClass, mobileNo, email){
+                this.firstName = firstName;
+                this.lastName = lastName;
+                this.roll = roll;
+                this.studentClass = studentClass;
+                this.mobileNo = mobileNo;
+                this.email = email;
+
+            }
+        }
+
+        function fetchStudent(){
+            const students = JSON.parse(localStorage.getItem('students')) || []
+            const studentTableBody = document.getElementById('studentTableBody')
+            studentTableBody.innerHTML = '';
+
+
+            //Load data here..
+
+            students.forEach((studentData, index)=>{
+                let student = new Student(studentData.firstName, studentData.lastName, studentData.roll, studentData.studentClass, studentData.mobileNo, studentData.email)
+
+                const row = `
+            
+            <tr>
+                <td>${index + 1}</td>
+                <td>${student.firstName}</td>
+                <td>${student.lastName}</td>
+                <td>${student.roll}</td>
+                <td>${student.studentClass}</td>
+                <td>${student.mobileNo}</td>
+                <td>${student.email}</td>
+                <td class = "btn btn-danger" onclick="deleteStudent(${index})">Delete</td>
+            </tr>
+            
+            `;
+            studentTableBody.innerHTML += row; 
+
+            });
+        }
+
+        function deleteStudent(index){
+            const students = JSON.parse(localStorage.getItem('students')) || []
+            students.splice(index, 1);
+            localStorage.setItem('students', JSON.stringify(students));
+            fetchStudent();
+        }
+        fetchStudent();
+
+    </script>
+    
+</body>
+</html>
+
+
+
+
